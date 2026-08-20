@@ -1,4 +1,7 @@
 .Navbar{
-    height:4rem;
-    background: lightblue;
+    background-color: lightblue;
+}
+.search-bar{
+    display: flex;
+    
 }

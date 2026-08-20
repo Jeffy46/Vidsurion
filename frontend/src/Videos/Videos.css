@@ -1,10 +1,6 @@
-.Videos{
-    background-color: blue;
-    height: 40rem;
-    display: flex;
-    flex-direction: column;
+.temp{
+    background-color: white;
 }
-.category-container{
-    height: 24rem;
-    background-color: aliceblue;
+.w-10{
+    width:200px
 }

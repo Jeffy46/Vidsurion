@@ -1,15 +1,20 @@
 import "./Videos.css"
-//simulate grabbing random trending shows and grabbing 20 of them in a slider under shows
+import Video from "./Video/Video"
 let Videos = () =>{
     return(
-        <div className = "Videos">
-            <div className = "category-container">
-                shows(Carousel)
-            </div>
-            <div className = "category-container">
-                movies(Carousel)
-            </div>
+        <div className="container-fluid temp d-flex flex-row flex-wrap flex-shrink-0">
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
+                <div className = "w-10"><Video></Video></div>
         </div>
-    );
-}
-export default Videos;
+    )
+}   
+export default Videos

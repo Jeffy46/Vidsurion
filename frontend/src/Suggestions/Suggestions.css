@@ -1,0 +1,9 @@
+.Videos{
+    height: 40rem;
+    display: flex;
+    flex-direction: column;
+}
+.category-container{
+    height: 24rem;
+    background-color: aliceblue;
+}
