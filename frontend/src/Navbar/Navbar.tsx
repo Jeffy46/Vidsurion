@@ -1,17 +1,29 @@
 import "./Navbar.css";
-import React, { useEffect, useState } from "react";
-import type {SearchResult} from "../interface/SearchResult"
-let Navbar = () => {
-  let [data, setData] = useState([])
+import React, { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useNavigate } from 'react-router-dom';
 
-  let getData  = async (query: String): Promise<SearchResult[]> =>{
+import type {SearchResult} from "../interface/SearchResult"
+interface prop{
+  setResults: Dispatch<SetStateAction<SearchResult[]>>
+}
+let Navbar = ({setResults}: prop) => {
+  const navigate = useNavigate();
+  let getData  = async (query: string): Promise<void> =>{
     const response = await fetch("http://localhost:8080/" + query)
-    const data: SearchResult[] = await response.json();
-    return data
+    if (response.ok){
+      setResults(await response.json());
+    }else{
+      console.log("Error in fetching!")
+    }
   }
 
-  let search = (): void =>{
-      console.log(getData("Avatar"));
+  let handleSubmit = (e: React.SubmitEvent<HTMLFormElement>): void =>{
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    getData(formData.get("input") as string)
+    console.log(    getData(formData.get("input") as string));
+    navigate('/search'); 
   }
 
   return (
@@ -67,12 +79,13 @@ let Navbar = () => {
             </div>
           </li>
         </ul>
-        <form className="form-inline my-2 my-lg-0 search-bar w-75">
+        <form className="form-inline my-2 my-lg-0 search-bar w-75" method="post" onSubmit={handleSubmit}>
           <input
             className="form-control mr-sm-2"
             type="search"
             placeholder="Search"
             aria-label="Search"
+            name="input"
           ></input>
           <button
             className="btn btn-outline-success my-2 my-sm-0"
@@ -81,7 +94,7 @@ let Navbar = () => {
             Search
           </button>
         </form>
-        <button onClick={search} className="btn btn-outline-success my-2 my-sm-0">Login</button>
+        <button className="btn btn-outline-success my-2 my-sm-0">Login</button>
       </div>
     </nav>
   );
