@@ -14,4 +14,10 @@ public class BackendService {
     public SearchResults searchByName(String name){
         return searchService.searchByName(name);
     }
+    public SearchResults getPopularMovies(){
+        return searchService.getPopularMovies();
+    }
+    public SearchResults getPopularShows(){
+        return searchService.getPopularShows();
+    }
 }

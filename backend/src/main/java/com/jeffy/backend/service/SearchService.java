@@ -13,11 +13,28 @@ public class SearchService {
 
     public SearchService(@Value("${TMDB.READ.KEY}")String k){
         TMDB_READ_KEY = k;
-        System.out.println("search made");
     }
     public SearchResults searchByName(String name){
         SearchResults searchResults = defaultClient.get()
                                     .uri("https://api.themoviedb.org/3/search/movie?query=" + name)
+                                    .header("accept", "application/json")
+                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                                    .retrieve()
+                                    .body(SearchResults.class);
+        return searchResults;
+    }
+    public SearchResults getPopularMovies(){
+        SearchResults searchResults = defaultClient.get()
+                                    .uri("https://api.themoviedb.org/3/movie/popular")
+                                    .header("accept", "application/json")
+                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                                    .retrieve()
+                                    .body(SearchResults.class);
+        return searchResults;
+    }
+    public SearchResults getPopularShows(){
+        SearchResults searchResults = defaultClient.get()
+                                    .uri("https://api.themoviedb.org/3/tv/popular")
                                     .header("accept", "application/json")
                                     .header("Authorization", "Bearer " + TMDB_READ_KEY)
                                     .retrieve()

@@ -3,12 +3,13 @@ import React, { useEffect, useState, type Dispatch, type SetStateAction } from "
 import { useNavigate } from 'react-router-dom';
 
 import type {SearchResult} from "../interface/SearchResult"
+import { Dropdown, DropdownButton } from "react-bootstrap";
 interface prop{
   setResults: Dispatch<SetStateAction<SearchResult[]>>
 }
 let Navbar = ({setResults}: prop) => {
   const navigate = useNavigate();
-  let getData  = async (query: string): Promise<void> =>{
+  let getSearchData  = async (query: string): Promise<void> =>{
     const response = await fetch("http://localhost:8080/" + query)
     if (response.ok){
       setResults(await response.json());
@@ -16,16 +17,28 @@ let Navbar = ({setResults}: prop) => {
       console.log("Error in fetching!")
     }
   }
-
+  let getPopularData  = async (): Promise<void> =>{
+    const response = await fetch("http://localhost:8080/popular")
+    if (response.ok){
+      setResults(await response.json());
+    }else{
+      console.log("Error in fetching!")
+    }
+    console.log("test")
+  }
   let handleSubmit = (e: React.SubmitEvent<HTMLFormElement>): void =>{
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    getData(formData.get("input") as string)
-    console.log(    getData(formData.get("input") as string));
+    getSearchData(formData.get("input") as string)
+    console.log(getSearchData(formData.get("input") as string));
     navigate('/search'); 
   }
-
+  let handlePopular = (e: React.MouseEvent<HTMLElement>): void =>{
+    e.preventDefault();
+    navigate('/popular'); 
+    getPopularData();
+  }
   return (
     <nav className=" navbar navbar-expand-lg navbar-light Navbar">
       
@@ -48,37 +61,18 @@ let Navbar = ({setResults}: prop) => {
                     Home
                 </a>
             </li>
-          <li className="nav-item">
+          <li className="nav-item" onClick={handlePopular}>
             <a className="nav-link" href="/popular">
               Popular
             </a>
           </li>
-          <li className="nav-item dropdown">
-            <a
-              className="nav-link dropdown-toggle"
-              href="#"
-              id="navbarDropdown"
-              role="button"
-              data-toggle="dropdown"
-              aria-haspopup="true"
-              aria-expanded="false"
-            >
-              Genres
-            </a>
-            <div className="dropdown-menu" aria-labelledby="navbarDropdown">
-              <a className="dropdown-item" href="#">
-                Action
-              </a>
-              <a className="dropdown-item" href="#">
-                Another action
-              </a>
-              <div className="dropdown-divider"></div>
-              <a className="dropdown-item" href="#">
-                Something else here
-              </a>
-            </div>
-          </li>
+          <DropdownButton id="dropdown-basic-button" title="Dropdown button" data-bs-theme="light" variant="secondary">
+            <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
+            <Dropdown.Item href="#/action-2">Another action</Dropdown.Item>
+            <Dropdown.Item href="#/action-3">Something else</Dropdown.Item>
+          </DropdownButton>
         </ul>
+        
         <form className="form-inline my-2 my-lg-0 search-bar w-75" method="post" onSubmit={handleSubmit}>
           <input
             className="form-control mr-sm-2"

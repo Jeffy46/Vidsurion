@@ -1,7 +1,9 @@
 package com.jeffy.backend.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.core.annotation.MergedAnnotations.Search;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,8 +22,36 @@ public class BackendController {
     }
 
     @GetMapping("/{name}")
-    public List<SearchResult> getFirstResult(@PathVariable String name){
+    public List<SearchResult> getSearchResults(@PathVariable String name){
         List<SearchResult> results = backendService.searchByName(name).getResults();
         return results;
+    }
+    @GetMapping("/popular")
+    public List<SearchResult> getPopularResults(){
+        List<SearchResult> movies = backendService.getPopularMovies().getResults();
+        List<SearchResult> shows = backendService.getPopularShows().getResults();
+        List<SearchResult> res = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        while (i < movies.size() && j < shows.size()){
+            SearchResult movie = movies.get(i);
+            SearchResult show = shows.get(j);
+            if (movie.getPopularity() >= show.getPopularity()){
+                res.add(movie);
+                i+=1;
+            }else{
+                res.add(show);
+                j+=1;
+            }
+        }
+        while(i < movies.size()){
+            res.add(movies.get(i));
+            i+=1;
+        }
+        while(j < shows.size()){
+            res.add(shows.get(j));
+            j+=1;
+        }
+        return res;
     }
 }
