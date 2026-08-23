@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 import Navbar from './Navbar/Navbar';
-import Carousel from './Carousel/Carousel';
+import Carousel from './Carousel/CarouselComponent';
 import Suggestions from './Suggestions/Suggestions';
 import Videos from './Videos/Videos';
 import { useState } from 'react';

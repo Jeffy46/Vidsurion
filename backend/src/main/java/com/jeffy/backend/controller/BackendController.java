@@ -54,4 +54,15 @@ public class BackendController {
         }
         return res;
     }
+    @GetMapping("/carousel")
+    public List<SearchResult> getCarouselItems(){
+        List<SearchResult> movies =  backendService.getPopularMovies().getResults();
+        List<SearchResult> shows =  backendService.getPopularShows().getResults();
+        List<SearchResult> res = new ArrayList<>();
+        for(int i = 0; i < 5; i++){
+            res.add(movies.get(i));
+            res.add(shows.get(i));
+        }
+        return res;
+    }
 }

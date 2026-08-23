@@ -1,0 +1,20 @@
+.Carousel{
+    background-color: aquamarine;
+    height: 32rem;
+}
+.zoom-image {
+  transition: transform 0.3s ease;
+  transform-origin:center center;
+
+}
+.zoom-image:hover {
+  transform: scale(1.1); /* Zooms in by 20% without distorting */
+  object-position: center;
+}
+
+.no-padding{
+    padding:0;
+}
+.h-32{
+    height:32rem;
+}

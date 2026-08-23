@@ -3,7 +3,6 @@ import React, { useEffect, useState, type Dispatch, type SetStateAction } from "
 import { useNavigate } from 'react-router-dom';
 
 import type {SearchResult} from "../interface/SearchResult"
-import { Dropdown, DropdownButton } from "react-bootstrap";
 interface prop{
   setResults: Dispatch<SetStateAction<SearchResult[]>>
 }
@@ -66,11 +65,6 @@ let Navbar = ({setResults}: prop) => {
               Popular
             </a>
           </li>
-          <DropdownButton id="dropdown-basic-button" title="Dropdown button" data-bs-theme="light" variant="secondary">
-            <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
-            <Dropdown.Item href="#/action-2">Another action</Dropdown.Item>
-            <Dropdown.Item href="#/action-3">Something else</Dropdown.Item>
-          </DropdownButton>
         </ul>
         
         <form className="form-inline my-2 my-lg-0 search-bar w-75" method="post" onSubmit={handleSubmit}>
