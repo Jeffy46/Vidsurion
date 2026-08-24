@@ -1,9 +1,15 @@
-.Videos{
-    height: 40rem;
-    display: flex;
-    flex-direction: column;
+.no-padding{
+    padding:0;  
 }
-.category-container{
-    height: 24rem;
-    background-color: aliceblue;
+.h-40{
+    height:40rem;
+}
+.h-20{
+    height:20rem;
+}
+.w-125{
+  width:12.5%
+}
+.highlight:hover{
+  border:solid white 1px
 }

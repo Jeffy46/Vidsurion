@@ -74,6 +74,7 @@ let Navbar = ({setResults}: prop) => {
             placeholder="Search"
             aria-label="Search"
             name="input"
+            required
           ></input>
           <button
             className="btn btn-outline-success my-2 my-sm-0"

@@ -54,6 +54,14 @@ public class BackendController {
         }
         return res;
     }
+    @GetMapping("popularShows")
+    public List<SearchResult> getPopularShows(){
+        return backendService.getPopularShows().getResults();
+    }
+    @GetMapping("popularMovies")
+    public List<SearchResult> getPopularMovies(){
+        return backendService.getPopularMovies().getResults();
+    }
     @GetMapping("/carousel")
     public List<SearchResult> getCarouselItems(){
         List<SearchResult> movies =  backendService.getPopularMovies().getResults();
