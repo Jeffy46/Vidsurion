@@ -23,8 +23,31 @@ public class BackendController {
 
     @GetMapping("/{name}")
     public List<SearchResult> getSearchResults(@PathVariable String name){
-        List<SearchResult> results = backendService.searchByName(name).getResults();
-        return results;
+        List<SearchResult> shows = backendService.searchShows(name).getResults();
+        List<SearchResult> movies = backendService.searchMovies(name).getResults();
+        List<SearchResult> res = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        while (i < movies.size() && j < shows.size()){
+            SearchResult movie = movies.get(i);
+            SearchResult show = shows.get(j);
+            if (movie.getPopularity() >= show.getPopularity()){
+                res.add(movie);
+                i+=1;
+            }else{
+                res.add(show);
+                j+=1;
+            }
+        }
+        while(i < movies.size()){
+            res.add(movies.get(i));
+            i+=1;
+        }
+        while(j < shows.size()){
+            res.add(shows.get(j));
+            j+=1;
+        }
+        return res;
     }
     @GetMapping("/popular")
     public List<SearchResult> getPopularResults(){

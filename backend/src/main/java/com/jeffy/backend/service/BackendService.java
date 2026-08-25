@@ -11,8 +11,11 @@ public class BackendService {
         this.searchService = searchService;
         System.out.println("backend search made");
     }
-    public SearchResults searchByName(String name){
-        return searchService.searchByName(name);
+    public SearchResults searchMovies(String name){
+        return searchService.searchMovies(name);
+    }
+    public SearchResults searchShows(String name){
+        return searchService.searchShows(name);
     }
     public SearchResults getPopularMovies(){
         return searchService.getPopularMovies();
