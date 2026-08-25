@@ -1,3 +1,7 @@
 .Image{
     height:18rem;
+     transition: transform 0.3s ease; /* Makes the change smooth */
+}
+.highlight:hover{
+  transform: scale(1.01);
 }

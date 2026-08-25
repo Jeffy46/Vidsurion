@@ -56,20 +56,20 @@ let Navbar = ({setResults}: prop) => {
       <div className="collapse navbar-collapse d-flex justify-content-between" id="navbarSupportedContent">
         <ul className="navbar-nav mr-auto">
             <li className="nav-item">
-                <a className="nav-link" href="/">
+                <a className="nav-link text-white" href="/">
                     Home
                 </a>
             </li>
           <li className="nav-item" onClick={handlePopular}>
-            <a className="nav-link" href="/popular">
+            <a className="nav-link text-white" href="/popular">
               Popular
             </a>
           </li>
         </ul>
         
-        <form className="form-inline my-2 my-lg-0 search-bar w-75" method="post" onSubmit={handleSubmit}>
+        <form className="form-inline my-2 my-lg-0 search-bar w-75 " method="post" onSubmit={handleSubmit}>
           <input
-            className="form-control mr-sm-2"
+            className="form-control mr-sm-2 no-rad-right"
             type="search"
             placeholder="Search"
             aria-label="Search"
@@ -77,13 +77,13 @@ let Navbar = ({setResults}: prop) => {
             required
           ></input>
           <button
-            className="btn btn-outline-success my-2 my-sm-0"
+            className="btn btn-outline-success my-2 my-sm-0 text-white no-rad-left glow-btn"
             type="submit"
           >
             Search
           </button>
         </form>
-        <button className="btn btn-outline-success my-2 my-sm-0">Login</button>
+        <button className="btn btn-outline-success my-2 my-sm-0 text-white glow-btn">Login</button>
       </div>
     </nav>
   );

@@ -34,7 +34,6 @@ let Suggestions = ({type}: prop) => {
       count = 0;
     }
   }
-  console.log(cluster);
   const [index, setIndex] = useState(0);
   const handleSelect = (selectedIndex: number) => {
     setIndex(selectedIndex);

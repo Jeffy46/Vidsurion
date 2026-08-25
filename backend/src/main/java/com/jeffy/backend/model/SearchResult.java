@@ -17,6 +17,13 @@ public class SearchResult {
     private boolean video;
     private double vote_average;
     private int vote_count;
+    private String type;
+    public String getType() {
+        return type;
+    }
+    public void setType(String type) {
+        this.type = type;
+    }
     public SearchResult(){}
     public boolean isAdult() {
         return adult;

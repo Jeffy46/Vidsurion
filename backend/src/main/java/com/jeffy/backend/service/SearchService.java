@@ -1,10 +1,13 @@
 package com.jeffy.backend.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import com.jeffy.backend.dto.SearchResults;
+import com.jeffy.backend.model.SearchResult;
 
 @Service
 public class SearchService {
@@ -21,6 +24,7 @@ public class SearchService {
                                     .header("Authorization", "Bearer " + TMDB_READ_KEY)
                                     .retrieve()
                                     .body(SearchResults.class);
+        helper("movie", searchResults.getResults());
         return searchResults;
     }
     public SearchResults getPopularMovies(){
@@ -29,7 +33,8 @@ public class SearchService {
                                     .header("accept", "application/json")
                                     .header("Authorization", "Bearer " + TMDB_READ_KEY)
                                     .retrieve()
-                                    .body(SearchResults.class);
+                                    .body(SearchResults.class); 
+        helper("movie", searchResults.getResults());
         return searchResults;
     }
     public SearchResults getPopularShows(){
@@ -39,6 +44,13 @@ public class SearchService {
                                     .header("Authorization", "Bearer " + TMDB_READ_KEY)
                                     .retrieve()
                                     .body(SearchResults.class);
+        helper("show", searchResults.getResults());
         return searchResults;
+    }
+    
+    private void helper(String type, List<SearchResult> arr){
+        for(SearchResult result: arr){
+            result.setType(type);
+        }
     }
 }
