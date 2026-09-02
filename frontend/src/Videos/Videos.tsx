@@ -6,7 +6,7 @@ interface prop{
 }
 let Videos = ({results}:prop) =>{
     return(
-        <div className="container-fluid temp d-flex flex-row flex-wrap flex-shrink-0 gap-2 justify-content-center">
+        <div className="container-fluid bg d-flex flex-row flex-wrap flex-shrink-0 gap-2 justify-content-center">
                 {results.map((media: SearchResult) => (
                     <Video media={media}></Video>
                 ))}

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import '../assets/not_found.jpg'
 import type { SearchResult } from '../interface/SearchResult';
 import './CarouselComponent.css'
@@ -6,14 +7,12 @@ interface prop{
     media: SearchResult
 }
 let Image = ({media}: prop) =>{
+    let navigate = useNavigate();
+
     let handleClick = async () =>{
-        let link = "";
-        if(media.type === "show"){
-            link = "https://vidsrc.sbs/embed/tv/" + media.id + "/1/1"
-        }else{
-            link = "https://vidsrc.sbs/embed/movie/" + media.id
-        }
-        window.open(link, '_blank'); // Opens in new tab
+        //     link = "https://vidsrc.sbs/embed/tv/" + media.id + "/1/1"
+        //     link = "https://vidsrc.sbs/embed/movie/" + media.id
+        navigate(`/${media.type}/${media.id}`)
     }
     return(
         <div className="overflow-hidden d-flex container-height no-padding">

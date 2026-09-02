@@ -8,6 +8,7 @@ import org.springframework.web.client.RestClient;
 
 import com.jeffy.backend.dto.SearchResults;
 import com.jeffy.backend.model.SearchResult;
+import com.jeffy.backend.model.ShowDetails;
 
 @Service
 public class SearchService {
@@ -58,7 +59,16 @@ public class SearchService {
         helper("show", searchResults.getResults());
         return searchResults;
     }
-    
+    public ShowDetails getShowDetails(String seriesId){
+        ShowDetails showDetails = defaultClient.get()
+                                    .uri("https://api.themoviedb.org/3/tv/" + seriesId)
+                                    .header("accept", "application/json")
+                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                                    .retrieve()
+                                    .body(ShowDetails.class);
+        return showDetails;
+        
+    }
     private void helper(String type, List<SearchResult> arr){
         for(SearchResult result: arr){
             result.setType(type);

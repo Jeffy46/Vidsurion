@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jeffy.backend.model.SearchResult;
+import com.jeffy.backend.model.ShowDetails;
 import com.jeffy.backend.service.BackendService;
 
 @RestController
@@ -95,5 +96,9 @@ public class BackendController {
             res.add(shows.get(i));
         }
         return res;
+    }
+    @GetMapping("/getShowDetails/{name}")
+    public ShowDetails getShowDetails(@PathVariable String name){
+        return backendService.getShowDetails(name);
     }
 }
