@@ -8,23 +8,29 @@ import com.jeffy.backend.model.ShowDetails;
 @Service
 public class BackendService {
     private final SearchService searchService;
-    public BackendService(SearchService searchService){
+
+    public BackendService(SearchService searchService) {
         this.searchService = searchService;
         System.out.println("backend search made");
     }
-    public SearchResults searchMovies(String name){
-        return searchService.searchMovies(name);
+
+    public SearchResults searchMovies(String name, int page) {
+        return searchService.searchMovies(name, page);
     }
-    public SearchResults searchShows(String name){
-        return searchService.searchShows(name);
+
+    public SearchResults searchShows(String name, int page) {
+        return searchService.searchShows(name, page);
     }
-    public SearchResults getPopularMovies(){
-        return searchService.getPopularMovies();
+
+    public SearchResults getPopularMovies(int page) {
+        return searchService.getPopularMovies(page);
     }
-    public SearchResults getPopularShows(){
-        return searchService.getPopularShows();
+
+    public SearchResults getPopularShows(int page) {
+        return searchService.getPopularShows(page);
     }
-    public ShowDetails getShowDetails(String name){
+
+    public ShowDetails getShowDetails(String name) {
         return searchService.getShowDetails(name);
     }
 }

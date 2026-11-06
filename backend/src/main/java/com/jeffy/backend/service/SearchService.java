@@ -15,62 +15,68 @@ public class SearchService {
     RestClient defaultClient = RestClient.create();
     private final String TMDB_READ_KEY;
 
-    public SearchService(@Value("${TMDB.READ.KEY}")String k){
+    public SearchService(@Value("${TMDB.READ.KEY}") String k) {
         TMDB_READ_KEY = k;
     }
-    public SearchResults searchMovies(String name){
+
+    public SearchResults searchMovies(String name, int page) {
         SearchResults movieResults = defaultClient.get()
-                                    .uri("https://api.themoviedb.org/3/search/movie?query=" + name)
-                                    .header("accept", "application/json")
-                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
-                                    .retrieve()
-                                    .body(SearchResults.class);
+                .uri("https://api.themoviedb.org/3/search/movie?query=" + name + "&page=" + page)
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(SearchResults.class);
         helper("movie", movieResults.getResults());
-        
+
         return movieResults;
     }
-    public SearchResults searchShows(String name){
+
+    public SearchResults searchShows(String name, int page) {
         SearchResults showResults = defaultClient.get()
-                                    .uri("https://api.themoviedb.org/3/search/tv?query=" + name)
-                                    .header("accept", "application/json")
-                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
-                                    .retrieve()
-                                    .body(SearchResults.class);
+                .uri("https://api.themoviedb.org/3/search/tv?query=" + name + "&page=" + page)
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(SearchResults.class);
         helper("show", showResults.getResults());
         return showResults;
     }
-    public SearchResults getPopularMovies(){
+
+    public SearchResults getPopularMovies(int page) {
         SearchResults searchResults = defaultClient.get()
-                                    .uri("https://api.themoviedb.org/3/movie/popular")
-                                    .header("accept", "application/json")
-                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
-                                    .retrieve()
-                                    .body(SearchResults.class); 
+                .uri("https://api.themoviedb.org/3/movie/popular?language=en-US" + "&page=" + page)
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(SearchResults.class);
         helper("movie", searchResults.getResults());
         return searchResults;
     }
-    public SearchResults getPopularShows(){
+
+    public SearchResults getPopularShows(int page) {
         SearchResults searchResults = defaultClient.get()
-                                    .uri("https://api.themoviedb.org/3/tv/popular")
-                                    .header("accept", "application/json")
-                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
-                                    .retrieve()
-                                    .body(SearchResults.class);
+                .uri("https://api.themoviedb.org/3/tv/popular?language=en-US" + "&page=" + page)
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(SearchResults.class);
         helper("show", searchResults.getResults());
         return searchResults;
     }
-    public ShowDetails getShowDetails(String seriesId){
+
+    public ShowDetails getShowDetails(String seriesId) {
         ShowDetails showDetails = defaultClient.get()
-                                    .uri("https://api.themoviedb.org/3/tv/" + seriesId)
-                                    .header("accept", "application/json")
-                                    .header("Authorization", "Bearer " + TMDB_READ_KEY)
-                                    .retrieve()
-                                    .body(ShowDetails.class);
+                .uri("https://api.themoviedb.org/3/tv/" + seriesId)
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(ShowDetails.class);
         return showDetails;
-        
+
     }
-    private void helper(String type, List<SearchResult> arr){
-        for(SearchResult result: arr){
+
+    private void helper(String type, List<SearchResult> arr) {
+        for (SearchResult result : arr) {
             result.setType(type);
         }
     }
