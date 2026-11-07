@@ -8,7 +8,6 @@ let Navbar = () => {
   const navigate = useNavigate();
 
   const navItems = [
-    { id: 0, label: "Home", path: "/" },
     { id: 1, label: "Popular", path: "/popular" },
     { id: 2, label: "Shows", path: "/shows" },
     { id: 3, label: "Movies", path: "/movies" },
@@ -20,7 +19,6 @@ let Navbar = () => {
     navigate(`/query/${query}`);
   };
 
-  // Reused in desktop bar and mobile menu
   const searchBox = (
     <form
       onSubmit={handleSearch}
@@ -49,7 +47,7 @@ let Navbar = () => {
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <span className="shrink-0 text-xl font-bold tracking-wider text-indigo-400">
-            Vidsurion
+            <Link to="/">Vidsurion</Link>
           </span>
 
           {/* Desktop search */}

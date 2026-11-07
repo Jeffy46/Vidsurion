@@ -12,6 +12,7 @@ let App = () => {
           <Navbar />
           <main className="w-full flex flex-col flex-1">
             <Routes>
+              <Route path="/" element={<HomePage />} />
               <Route
                 path="/popular"
                 element={<ResultPage requestType="popular" />}

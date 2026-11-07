@@ -60,13 +60,15 @@ const ResultList = ({ requestType, query }: ResultListProps) => {
 
   return (
     <section className="bg-slate-800">
-      <ul className="w-full max-w-7xl mx-auto px-4 gap-2 sm:px-6 lg:px-8 flex-1 grid grid-cols-3 md:grid-cols-5">
+      <ul className="w-full max-w-7xl mx-auto min-h-screen px-4 gap-2 sm:px-6 lg:px-8 flex-1 grid grid-cols-3 md:grid-cols-5">
         {results
           .filter((card) => card.poster_path)
           .map((card) => (
             <MediaCard
               key={card.id}
               url={`https://image.tmdb.org/t/p/w342${card.poster_path}`}
+              id={card.id}
+              type={card.type}
             />
           ))}
       </ul>
