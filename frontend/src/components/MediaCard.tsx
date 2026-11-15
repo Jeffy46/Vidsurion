@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 interface MediaCardProps {
   url: string;
@@ -11,6 +12,7 @@ const MediaCard = ({ url, title, id, type }: MediaCardProps) => {
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const isLoaded = loadedUrl === url;
+  const navigate = useNavigate();
 
   return (
     <li className="list-none bg-slate-700 border border-black aspect-[2/3] overflow-hidden relative">
@@ -30,9 +32,9 @@ const MediaCard = ({ url, title, id, type }: MediaCardProps) => {
           }`}
           onClick={() => {
             if (type === "movie") {
-              window.open(`https://vidsrc.mov/embed/movie/${id}`, "_blank");
+              navigate("/overview/movie/" + id);
             } else {
-              window.open(`https://vidsrc.mov/embed/tv/${id}/1/1`, "_blank");
+              navigate("/overview/show/" + id);
             }
           }}
         />

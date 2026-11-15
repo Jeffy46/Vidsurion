@@ -22,7 +22,7 @@ let Navbar = () => {
   const searchBox = (
     <form
       onSubmit={handleSearch}
-      className="flex w-full items-center rounded-full bg-slate-800 ring-1 ring-slate-700 focus-within:ring-2 focus-within:ring-indigo-400 transition"
+      className="flex w-full items-center rounded-full bg-slate-800 ring-1 ring-slate-700 focus-within:ring-2 focus-within:ring-white-400 transition"
     >
       <input
         type="text"
@@ -46,7 +46,7 @@ let Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
-          <span className="shrink-0 text-xl font-bold tracking-wider text-indigo-400">
+          <span className="shrink-0 text-xl font-bold tracking-wider text-white-400">
             <Link to="/">Vidsurion</Link>
           </span>
 

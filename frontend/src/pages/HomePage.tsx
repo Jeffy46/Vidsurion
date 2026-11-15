@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { MediaCard } from "../components";
 import { Play } from "lucide-react";
 
-import type { QueryResult } from "../interfaces/QueryResult";
+import type { QueryResult } from "../types/QueryResult";
+import { useNavigate } from "react-router";
 
 let Homepage = () => {
   const [shows, setShows] = useState<QueryResult[]>([]);
   const [movies, setMovies] = useState<QueryResult[]>([]);
+  const navigate = useNavigate();
+
   useEffect(() => {
     const fetchQuery = async (): Promise<void> => {
       try {
@@ -35,9 +38,14 @@ let Homepage = () => {
     ? `https://image.tmdb.org/t/p/original/${movies[0].backdrop_path}`
     : undefined;
   return (
-    <div className="w-full flex-1 bg-slate-800 grid grid-cols-1">
+    <div className="w-full flex-1 bg-slate-800 grid grid-cols-1 pt-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="mt-4 mb-4 relative">
+        <div
+          className="mb-4 relative"
+          onClick={() => {
+            navigate("/overview/movie/" + movies[0]?.id);
+          }}
+        >
           <div className="group relative overflow-hidden">
             <Play
               className="absolute bottom-4 text-white right-4 z-2 transition-transform duration-500 ease-in-out group-hover:scale-120"
@@ -54,7 +62,7 @@ let Homepage = () => {
         </div>
 
         <div className="mb-2">
-          <h1 className="mb-4 text-indigo-400 text-xl sm:text-4xl">Movies</h1>
+          <h1 className="mb-4 text-white text-xl sm:text-4xl">Movies</h1>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
             {movies
               .filter((card) => card.poster_path)
@@ -70,7 +78,7 @@ let Homepage = () => {
         </div>
 
         <div className="mb-8">
-          <h1 className="mb-4 text-indigo-400 text-xl sm:text-4xl">Shows</h1>
+          <h1 className="mb-4 text-white text-xl sm:text-4xl">Shows</h1>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
             {shows
               .filter((card) => card.poster_path)

@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import "./App.css";
-import { HomePage, ResultPage } from "./pages/pages";
+import { HomePage, MoviePage, ResultPage, ShowPage } from "./pages/pages";
 import Navbar from "./components/Navbar";
 
 let App = () => {
@@ -29,6 +29,8 @@ let App = () => {
                 path="/query/:query"
                 element={<ResultPage requestType="query" />}
               />
+              <Route path="/overview/show/:id" element={<ShowPage />} />
+              <Route path="/overview/movie/:id" element={<MoviePage />} />
             </Routes>
           </main>
         </div>

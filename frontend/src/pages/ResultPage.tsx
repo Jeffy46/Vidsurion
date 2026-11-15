@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MediaCard } from "../components";
-import type { QueryResult } from "../interfaces/QueryResult";
+import type { QueryResult } from "../types/QueryResult";
 import { useParams } from "react-router";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
@@ -12,7 +12,6 @@ const MAX_PAGE = 500;
 
 const ResultPage = ({ requestType }: ResultPageProps) => {
   const { query } = useParams();
-  // key remounts the inner component, which resets page to 1
   return (
     <ResultList
       key={`${requestType}:${query ?? ""}`}
@@ -60,7 +59,7 @@ const ResultList = ({ requestType, query }: ResultListProps) => {
 
   return (
     <section className="bg-slate-800">
-      <ul className="w-full max-w-7xl mx-auto min-h-screen px-4 gap-2 sm:px-6 lg:px-8 flex-1 grid grid-cols-3 md:grid-cols-5">
+      <ul className="w-full max-w-7xl mx-auto min-h-screen px-4 gap-2 sm:px-6 lg:px-8 flex-1 grid grid-cols-3 md:grid-cols-5 pt-4">
         {results
           .filter((card) => card.poster_path)
           .map((card) => (
