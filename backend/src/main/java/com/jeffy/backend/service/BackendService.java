@@ -2,8 +2,9 @@ package com.jeffy.backend.service;
 
 import org.springframework.stereotype.Service;
 
+import com.jeffy.backend.dto.MovieResponse;
 import com.jeffy.backend.dto.SearchResults;
-import com.jeffy.backend.model.ShowDetails;
+import com.jeffy.backend.dto.ShowResponse;
 
 @Service
 public class BackendService {
@@ -30,7 +31,11 @@ public class BackendService {
         return searchService.getPopularShows(page);
     }
 
-    public ShowDetails getShowDetails(String name) {
-        return searchService.getShowDetails(name);
+    public ShowResponse getShowDetails(String id) {
+        return searchService.getShowDetails(id);
+    }
+
+    public MovieResponse getMovieDetails(String id) {
+        return searchService.getMovieDetails(id);
     }
 }

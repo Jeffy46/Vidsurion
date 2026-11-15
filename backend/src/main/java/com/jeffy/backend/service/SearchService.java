@@ -6,9 +6,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import com.jeffy.backend.dto.MovieResponse;
 import com.jeffy.backend.dto.SearchResults;
+import com.jeffy.backend.dto.ShowResponse;
 import com.jeffy.backend.model.SearchResult;
-import com.jeffy.backend.model.ShowDetails;
 
 @Service
 public class SearchService {
@@ -64,14 +65,27 @@ public class SearchService {
         return searchResults;
     }
 
-    public ShowDetails getShowDetails(String seriesId) {
-        ShowDetails showDetails = defaultClient.get()
-                .uri("https://api.themoviedb.org/3/tv/" + seriesId)
+    public ShowResponse getShowDetails(String seriesId) {
+        ShowResponse showDetails = defaultClient.get()
+                .uri("https://api.themoviedb.org/3/tv/" + seriesId
+                        + "?language=en-US&append_to_response=credits,videos,recommendations,watch/providers")
                 .header("accept", "application/json")
                 .header("Authorization", "Bearer " + TMDB_READ_KEY)
                 .retrieve()
-                .body(ShowDetails.class);
+                .body(ShowResponse.class);
         return showDetails;
+
+    }
+
+    public MovieResponse getMovieDetails(String movieId) {
+        MovieResponse movieDetails = defaultClient.get()
+                .uri("https://api.themoviedb.org/3/movie/" + movieId
+                        + "?language=en-US&append_to_response=credits,videos,recommendations,watch/providers")
+                .header("accept", "application/json")
+                .header("Authorization", "Bearer " + TMDB_READ_KEY)
+                .retrieve()
+                .body(MovieResponse.class);
+        return movieDetails;
 
     }
 

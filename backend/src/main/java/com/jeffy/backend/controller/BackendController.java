@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jeffy.backend.dto.MovieResponse;
+import com.jeffy.backend.dto.ShowResponse;
 import com.jeffy.backend.model.SearchResult;
 import com.jeffy.backend.service.BackendService;
 
@@ -76,4 +78,13 @@ public class BackendController {
         return backendService.getPopularMovies(page).getResults();
     }
 
+    @GetMapping("/fetch/show/{id}")
+    public ShowResponse getShowDetails(@PathVariable String id) {
+        return backendService.getShowDetails(id);
+    }
+
+    @GetMapping("/fetch/movie/{id}")
+    public MovieResponse getMovieDetails(@PathVariable String id) {
+        return backendService.getMovieDetails(id);
+    }
 }
