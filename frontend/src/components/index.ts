@@ -1,0 +1,9 @@
+export { default as Navbar } from "./Navbar";
+export { default as MediaCard } from "./MediaCard";
+export { default as LoadingSpinner } from "./LoadingSpinner";
+export { default as ErrorDisplay } from "./ErrorDisplay";
+export { default as CastSection } from "./CastSection";
+export { default as WatchProvidersSection } from "./WatchProvidersSection";
+export { default as RecommendationsSection } from "./RecommendationsSection";
+export { default as FavoriteButton } from "./FavoriteButton";
+export { default as ProtectedRoute } from "./ProtectedRoute";

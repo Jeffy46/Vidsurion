@@ -1,9 +1,9 @@
-// src/types/Show.ts
-
-export interface Genre {
-  id: number;
-  name: string;
-}
+import type {
+  Genre,
+  CastMember,
+  Video,
+  CountryWatchProviders,
+} from "./Common";
 
 export interface Network {
   id: number;
@@ -15,41 +15,11 @@ export interface Creator {
   name: string;
 }
 
-export interface CastMember {
-  id: number;
-  name: string;
-  character: string;
-  profile_path: string | null;
-}
-
-export interface Video {
-  id: string;
-  key: string;
-  site: string;
-  type: string;
-}
-
 export interface RecommendedShow {
   id: number;
   name: string;
   poster_path: string | null;
   vote_average: number;
-}
-
-export interface WatchProvider {
-  provider_id: number;
-  provider_name: string;
-  logo_path: string;
-  display_priority: number;
-}
-
-export interface CountryWatchProviders {
-  link?: string;
-  flatrate?: WatchProvider[];
-  free?: WatchProvider[];
-  ads?: WatchProvider[];
-  rent?: WatchProvider[];
-  buy?: WatchProvider[];
 }
 
 export interface ShowDetails {
@@ -76,7 +46,6 @@ export interface ShowDetails {
   recommendations?: {
     results: RecommendedShow[];
   };
-  // Matches Java camelCase field `watchProviders` OR raw TMDB `"watch/providers"`
   watchProviders?: {
     results: Record<string, CountryWatchProviders>;
   };

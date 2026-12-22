@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
+import { Film } from "lucide-react";
 
 interface MediaCardProps {
   url: string;
@@ -9,37 +10,38 @@ interface MediaCardProps {
 }
 
 const MediaCard = ({ url, title, id, type }: MediaCardProps) => {
-  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
-  const isLoaded = loadedUrl === url;
-  const navigate = useNavigate();
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [failed, setFailed] = useState(!url);
+
+  const destination = type === "movie" ? `/overview/movie/${id}` : `/overview/show/${id}`;
+  const displayTitle = title || (type === "movie" ? "Movie" : "Show");
 
   return (
-    <li className="list-none bg-slate-700 border border-black aspect-[2/3] overflow-hidden relative">
-      {!failed && (
+    <Link
+      to={destination}
+      className="group block bg-slate-900 border border-slate-700/60 rounded-lg aspect-[2/3] overflow-hidden relative focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-md hover:shadow-xl transition"
+      title={displayTitle}
+      aria-label={displayTitle}
+    >
+      {!failed ? (
         <img
           key={url}
           src={url}
-          alt={title ?? "Media poster"}
+          alt={displayTitle}
           loading="lazy"
-          ref={(img) => {
-            if (img?.complete && img.naturalWidth > 0) setLoadedUrl(url);
-          }}
-          onLoad={() => setLoadedUrl(url)}
+          onLoad={() => setIsLoaded(true)}
           onError={() => setFailed(true)}
-          className={`w-full h-full object-cover transition-all duration-500 ease-in-out transform hover:scale-105 ${
+          className={`w-full h-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
-          onClick={() => {
-            if (type === "movie") {
-              navigate("/overview/movie/" + id);
-            } else {
-              navigate("/overview/show/" + id);
-            }
-          }}
         />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-slate-800 text-slate-400">
+          <Film size={28} className="mb-2 text-slate-500" />
+          <span className="text-xs line-clamp-3 font-medium">{displayTitle}</span>
+        </div>
       )}
-    </li>
+    </Link>
   );
 };
 
